@@ -1,0 +1,282 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Rugs CTA</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===========================
+           RESET & CORE PREFERENCES
+        =========================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #EAE7E1; 
+            color: #222;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* ===========================
+           BACKGROUND IMAGE LAYOUT
+        =========================== */
+        .cta-card {
+            width: 100%;
+            max-width: 1300px;
+            height: 70vh; /* Fixed height constraint */
+            min-height: 500px; 
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+
+            /* Set the match color AND the image as background layers */
+            background-color: #F5F5F3; 
+            background-image: url("images/1.png");
+            background-repeat: no-repeat;
+            
+            /* Desktop Settings: Keeps image intact on the right side without cutting */
+            background-position: right 40px center; 
+            background-size: contain; 
+        }
+
+        /* Left Panel Alignment over the background */
+        .content-panel {
+            height: 100%;
+            max-width: 600px;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            position: relative;
+            z-index: 2;
+            
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .content-panel.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===========================
+           TYPOGRAPHY & UI ELEMENTS
+        =========================== */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 20px;
+            border-radius: 50px;
+            background: #9b6234;
+            color: #fff;
+            font-size: .85rem;
+            font-weight: 600;
+            letter-spacing: .5px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 3.8vw, 3.8rem);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: #1f1f1f;
+        }
+
+        h1 span {
+            color: #b1763b;
+        }
+
+        p {
+            max-width: 460px;
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px 30px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .primary {
+            background: #9b6234;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #7f5028;
+            transform: translateY(-2px);
+        }
+
+        .secondary {
+            background: white;
+            color: #9b6234;
+            border: 2px solid #9b6234;
+        }
+
+        .secondary:hover {
+            background: #9b6234;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .features {
+            display: flex;
+            gap: 20px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .9rem;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            background: #9b6234;
+            color: white;
+            font-size: 11px;
+        }
+
+        /* ===========================
+           RESPONSIVE VIEWPORTS
+        =========================== */
+        @media(max-width: 991px) {
+            .cta-card {
+                height: auto; /* Allow auto height growth on smaller mobile screens */
+                min-height: auto;
+                /* Move the background image down below the text stack */
+                background-position: center bottom 40px; 
+                background-size: 80% auto;
+                padding-bottom: 450px; /* Make space so the background image shows underneath */
+            }
+
+            .content-panel {
+                max-width: 100%;
+                align-items: center;
+                text-align: center;
+                padding: 50px 30px 40px 30px;
+            }
+
+            p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .buttons, .features {
+                justify-content: center;
+            }
+        }
+
+        @media(max-width: 576px) {
+            .cta-card {
+                padding-bottom: 320px; /* Shrink padding room for narrower phones */
+                background-size: 90% auto;
+            }
+            .btn {
+                width: 100%;
+            }
+            .buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            .features {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                width: fit-content;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Container Card with Image as CSS Background -->
+    <main class="cta-card" id="ctaSection">
+
+        <!-- Left Interaction Panel -->
+        <section class="content-panel" id="contentPanel">
+            <span class="badge">Premium Handmade Rugs</span>
+            <h1>Bring <span>Luxury</span> To Every Home</h1>
+            <p>Discover handcrafted rugs designed to add warmth, comfort and timeless elegance to every room.</p>
+
+            <div class="buttons">
+                <a href="#" class="btn primary">Shop Collection</a>
+                <a href="#" class="btn secondary">Explore Rugs</a>
+            </div>
+
+            <div class="features">
+                <div class="feature"><span class="icon">✓</span> Handmade</div>
+                <div class="feature"><span class="icon">✓</span> Premium Quality</div>
+                <div class="feature"><span class="icon">✓</span> Free Shipping</div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const ctaSection = document.getElementById("ctaSection");
+            const contentPanel = document.getElementById("contentPanel");
+
+            const entryObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        contentPanel.classList.add("show");
+                        entryObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            entryObserver.observe(ctaSection);
+        });
+    </script>
+
+</body>
+</html>

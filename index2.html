@@ -1,0 +1,181 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozy Rug Home CTA</title>
+  <style>
+    /* Reset & Base Variables */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    :root {
+      --text-dark: #1E232A;
+      --font-display: 'Georgia', serif;
+      --font-sans: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: #EAE7E1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* Outer Card Wrapper */
+    .cta-card {
+      width: 100%;
+      max-width: 1050px;
+      background-color: #f2f1ec;
+      /* background-color: #F5F5F3; */
+      /* background-color: #FAF9F6; */
+      /* background-color: #F5F3EE; */
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+      display: grid;
+      grid-template-columns: 1fr;
+      overflow: hidden;
+    }
+
+    /* Left Side: Dynamic Text Elements */
+    .content-panel {
+      padding: 50px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      z-index: 2;
+    }
+
+    .cta-title {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      color: var(--text-dark);
+      line-height: 1.2;
+      margin-bottom: 20px;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    .cta-description {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #55585D;
+      margin-bottom: 30px;
+      max-width: 420px;
+    }
+
+    /* Gradient Button Matching the Vibe */
+    .shop-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 40px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #FFF;
+      text-decoration: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #4EA8DE, #E76F51, #F4A261);
+      background-size: 200% auto;
+      box-shadow: 0 4px 15px rgba(231, 111, 81, 0.2);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .shop-btn:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(231, 111, 81, 0.3);
+    }
+
+    /* Right Side: Visual Image Container */
+    .visual-panel {
+      min-height: 380px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* background-color: pink; */
+    }
+
+    /* 
+      The Artwork Image 
+      - Change the 'src' below to your exported illustration image file path.
+    */
+    .artwork-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      /* Smooth GPU-accelerated floating animation to bring the static art to life */
+      animation: artwork-float 6s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    /* Keyframe for subtle drift animation */
+    @keyframes artwork-float {
+      0% { transform: scale(1.02) translateY(0); }
+      100% { transform: scale(1.02) translateY(-8px); }
+    }
+
+    /* Responsive adjustments for Tablets/Desktop */
+    @media (min-width: 768px) {
+      .cta-card {
+        grid-template-columns: 1fr 1fr; /* Splitting evenly 50/50 */
+      }
+      .content-panel {
+        padding: 60px 60px;
+      }
+      .visual-panel {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="cta-card">
+    <!-- Left Interaction Space (Dynamic HTML text) -->
+    <section class="content-panel">
+      <h1 class="cta-title">TRANSFORM<br>YOUR HOME</h1>
+      <p class="cta-description">Explore our dynamic collection of artfully woven rugs and bring enduring warmth to every room structure.</p>
+      <button class="shop-btn" id="ctaAction">Shop Now</button>
+       
+    </section>
+
+    <!-- Right Side: The Artwork without text -->
+    <section class="visual-panel">
+      <img 
+        src="./images/only image.png" 
+        alt="Artistic rug texture house illustration" 
+        class="artwork-img"
+        width="525"
+        height="500"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </section>
+  </main>
+
+  <script>
+    // Keeping Interaction to Next Paint (INP) instantaneous 
+    document.getElementById('ctaAction').addEventListener('click', () => {
+      requestAnimationFrame(() => {
+        console.log("Button clicked! Redirecting to the store page smoothly...");
+      });
+    });
+  </script>
+
+</body>
+</html>   

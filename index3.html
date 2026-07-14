@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Luxury Rugs CTA</title>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap"
+          rel="stylesheet">
+<style>
+    /* ===========================
+   GOOGLE FONT
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap');
+
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#f8f4ee;
+    color:#222;
+}
+
+/* ===========================
+   CTA SECTION
+=========================== */
+
+.cta{
+    position:relative;
+    width:100%;
+    min-height:70vh;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+
+    background-image:url("images/1.png");
+    background-size:cover;
+    background-position:center right;
+    background-repeat:no-repeat;
+}
+
+/* Overlay */
+
+.overlay{
+    position:absolute;
+    inset:0;
+
+    background:linear-gradient(
+        90deg,
+        rgba(248,244,238,.96) 0%,
+        rgba(248,244,238,.90) 25%,
+        rgba(248,244,238,.55) 45%,
+        rgba(248,244,238,.15) 65%,
+        transparent 80%
+    );
+}
+
+/* ===========================
+   CONTAINER
+=========================== */
+
+.container{
+    position:relative;
+    z-index:2;
+
+    width:min(1300px,90%);
+    margin:auto;
+}
+
+.content{
+    max-width:520px;
+}
+
+/* ===========================
+   BADGE
+=========================== */
+
+.badge{
+
+    display:inline-flex;
+    align-items:center;
+
+    padding:12px 22px;
+
+    border-radius:50px;
+
+    background:#9b6234;
+
+    color:#fff;
+
+    font-size:.9rem;
+
+    font-weight:600;
+
+    letter-spacing:.5px;
+
+    margin-bottom:28px;
+}
+
+/* ===========================
+   TITLE
+=========================== */
+
+h1{
+
+    font-family:'Playfair Display',serif;
+
+    font-size:clamp(3rem,6vw,5.5rem);
+
+    line-height:1.05;
+
+    margin-bottom:25px;
+
+    color:#1f1f1f;
+}
+
+h1 span{
+    color:#b1763b;
+}
+
+/* ===========================
+   TEXT
+=========================== */
+
+p{
+
+    max-width:460px;
+
+    color:#666;
+
+    font-size:1.1rem;
+
+    line-height:1.9;
+
+    margin-bottom:40px;
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.buttons{
+
+    display:flex;
+
+    gap:18px;
+
+    flex-wrap:wrap;
+}
+
+.btn{
+
+    display:inline-flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:18px 34px;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:.35s;
+}
+
+.primary{
+
+    background:#9b6234;
+
+    color:white;
+
+    box-shadow:0 20px 40px rgba(155,98,52,.25);
+}
+
+.primary:hover{
+
+    background:#7f5028;
+
+    transform:translateY(-4px);
+}
+
+.secondary{
+
+    background:white;
+
+    color:#9b6234;
+
+    border:2px solid #9b6234;
+}
+
+.secondary:hover{
+
+    background:#9b6234;
+
+    color:white;
+}
+
+/* ===========================
+   FEATURES
+=========================== */
+
+.features{
+
+    display:flex;
+
+    gap:28px;
+
+    margin-top:45px;
+
+    flex-wrap:wrap;
+}
+
+.feature{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:.95rem;
+
+    font-weight:600;
+
+    color:#444;
+}
+
+.icon{
+
+    width:28px;
+    height:28px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#9b6234;
+
+    color:white;
+
+    font-size:14px;
+}
+
+/* ===========================
+   ANIMATION
+=========================== */
+
+.content{
+    animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:1100px){
+
+.cta{
+
+    min-height:auto;
+
+    padding:100px 0;
+
+    background-position:72% center;
+
+}
+
+.overlay{
+
+    background:linear-gradient(
+
+        180deg,
+
+        rgba(248,244,238,.95),
+
+        rgba(248,244,238,.82)
+
+    );
+
+}
+.overlay{
+    background:linear-gradient(
+        90deg,
+        rgba(248,244,238,.96) 0%,
+        rgba(248,244,238,.88) 30%,
+        rgba(248,244,238,.45) 55%,
+        transparent 78%
+    );
+}
+
+.content{
+
+    max-width:100%;
+
+    text-align:center;
+
+}
+
+.buttons{
+
+    justify-content:center;
+
+}
+
+.features{
+
+    justify-content:center;
+
+}
+
+}
+
+@media(max-width:768px){
+
+h1{
+
+    font-size:2.7rem;
+
+}
+
+p{
+
+    font-size:1rem;
+
+}
+
+.btn{
+
+    width:100%;
+}
+
+.buttons{
+
+    flex-direction:column;
+
+}
+
+.features{
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+.cta{
+
+    background-position:70% center;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.badge{
+
+    font-size:.8rem;
+
+    padding:10px 18px;
+
+}
+
+h1{
+
+    font-size:2.2rem;
+
+}
+
+p{
+
+    line-height:1.7;
+
+}
+
+}
+</style>
+          
+
+</head>
+
+<body>
+
+    <!-- =========================
+            CTA SECTION
+    ========================== -->
+
+    <section class="cta">
+
+        <!-- Background Overlay -->
+
+        <div class="overlay"></div>
+
+        <div class="container">
+
+            <div class="content">
+
+                <span class="badge">
+
+                    Premium Handmade Rugs
+
+                </span>
+
+                <h1>
+
+                    Bring
+                    <span>Luxury</span>
+                    To Every
+                    Home
+
+                </h1>
+
+                <p>
+
+                    Discover handcrafted rugs designed to add
+                    warmth, comfort and timeless elegance to
+                    every room.
+
+                </p>
+
+                <div class="buttons">
+
+                    <a href="#"
+                       class="btn primary">
+
+                        Shop Collection
+
+                    </a>
+
+                    <a href="#"
+                       class="btn secondary">
+
+                        Explore Rugs
+
+                    </a>
+
+                </div>
+
+                <div class="features">
+
+                    <div class="feature">
+
+                        <span class="icon">
+
+                            ✓
+
+                        </span>
+
+                        Handmade
+
+                    </div>
+
+                    <div class="feature">
+
+                        <span class="icon">
+
+                            ✓
+
+                        </span>
+
+                        Premium Quality
+
+                    </div>
+
+                    <div class="feature">
+
+                        <span class="icon">
+
+                            ✓
+
+                        </span>
+
+                        Free Shipping
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- JS -->
+
+    <script >
+
+        // ==========================================
+// Luxury Rugs CTA
+// script.js
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const cta = document.querySelector(".cta");
+    const content = document.querySelector(".content");
+
+    // -----------------------------
+    // Fade In Animation
+    // -----------------------------
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                content.classList.add("show");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.3
+    });
+
+    observer.observe(cta);
+
+    // -----------------------------
+    // Button Click Animation
+    // -----------------------------
+
+    document.querySelectorAll(".btn").forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            this.classList.add("clicked");
+
+            setTimeout(() => {
+
+                this.classList.remove("clicked");
+
+            }, 180);
+
+        });
+
+    });
+
+    // -----------------------------
+    // Background Parallax
+    // -----------------------------
+
+    if (window.innerWidth > 992 &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+        window.addEventListener("scroll", () => {
+
+            const rect = cta.getBoundingClientRect();
+
+            const offset = rect.top * 0.15;
+
+            cta.style.backgroundPosition =
+                `right ${offset}px center`;
+
+        });
+
+    }
+
+});
+    </script>
+
+</body>
+
+</html>
