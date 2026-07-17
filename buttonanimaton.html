@@ -1,0 +1,83 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #f4f4f4; }
+
+        .cta-button {
+            position: relative;
+            padding: 10px 15px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* Yeh wrapper button ke center mein rahega */
+        .orbit-wrapper {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            pointer-events: none;
+        }
+
+        /* Rug image jo orbit karegi */
+        .rotating-rug {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            top: -100px; /* Button ke bahar ka distance */
+            left: -25px;
+            opacity: 0;
+            border-radius:50%;
+        }
+
+        /* Animation: Wrapper rotate karega, to image automatically orbit karegi */
+        .animate .orbit-wrapper {
+            animation: fullRotation 1.5s linear forwards;
+        }
+
+        .animate .rotating-rug {
+            animation: fadeInOut 1.5s linear forwards;
+        }
+
+        @keyframes fullRotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg)}
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="cta-button" id="rugBtn">
+        <span id="btnText">Shop the Collection</span>
+        <div class="orbit-wrapper" id="orbitWrapper">
+            <!-- Rug Image -->
+            <img src="https://images.unsplash.com/photo-1588421874990-1fe162747f9b?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="rotating-rug" alt="Rug">
+        </div>
+    </button>
+
+    <script>
+        const btn = document.getElementById('rugBtn');
+        btn.addEventListener('click', function() {
+            btn.classList.add('animate');
+            document.getElementById('btnText').innerText = 'Loading...';
+            
+            setTimeout(() => {
+                window.location.href = 'next-page.html';
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
