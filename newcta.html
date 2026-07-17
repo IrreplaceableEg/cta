@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rug Studio — Heritage Section</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     RUG STUDIO — HERITAGE SECTION (v7)
+     Ornate corner flourishes (animate in on load) + a center
+     medallion of small rug swatches orbiting slowly, with a
+     brand mark and call button fixed in the middle.
+     Namespaced under .cta7.
+     ============================================================ */
+
+  .cta7 {
+    --cream: #f4ecd9;
+    --ink: #4a2f1c;
+    --ink-dim: rgba(74,47,28,0.7);
+    --gold: #b8862f;
+    --line: rgba(74,47,28,0.16);
+
+    position: relative;
+    box-sizing: border-box;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    min-height: 66svh;
+    display: flex;
+    align-items: center;
+    padding: clamp(2rem, 6vh, 3rem) clamp(1.25rem, 6vw, 3.5rem);
+    overflow: hidden;
+  }
+  .cta7 *, .cta7 *::before, .cta7 *::after { box-sizing: border-box; }
+
+  /* ---------- corner ornaments ---------- */
+  .cta7__corner {
+    position: absolute;
+    width: clamp(90px, 12vw, 150px);
+    height: clamp(90px, 12vw, 150px);
+    color: var(--ink);
+    opacity: 0;
+    transform: scale(0.55) rotate(-12deg);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.8,.2,1);
+  }
+  .cta7.is-in-view .cta7__corner { opacity: 0.85; transform: scale(1) rotate(0deg); }
+
+  .cta7__corner--tl { top: -8px; left: -8px; transition-delay: 0.05s; }
+  .cta7__corner--tr { top: -8px; right: -8px; transform-origin: top right; transition-delay: 0.2s; }
+  .cta7__corner--tr svg { transform: scaleX(-1); }
+  .cta7__corner--bl { bottom: -8px; left: -8px; transition-delay: 0.35s; }
+  .cta7__corner--bl svg { transform: scaleY(-1); }
+  .cta7__corner--br { bottom: -8px; right: -8px; transition-delay: 0.5s; }
+  .cta7__corner--br svg { transform: scale(-1,-1); }
+
+  .cta7__corner svg { width: 100%; height: 100%; }
+
+  /* ---------- content ---------- */
+  .cta7__inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .cta7__title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin: 0 0 clamp(1.25rem, 4vh, 2.25rem);
+  }
+
+  .cta7__row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.25rem);
+  }
+
+  .cta7__text {
+    font-size: clamp(0.82rem, 0.95vw, 0.92rem);
+    line-height: 1.7;
+    color: var(--ink-dim);
+    margin: 0;
+    text-align: left;
+  }
+  .cta7__text--right { text-align: right; }
+
+  /* ---------- medallion: orbiting rug swatches + fixed center ---------- */
+  .cta7__medallion {
+    position: relative;
+    width: clamp(160px, 20vw, 210px);
+    height: clamp(160px, 20vw, 210px);
+    margin: 0 auto;
+    flex: none;
+  }
+
+  .cta7__ring {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity 0.7s ease 0.55s, transform 0.7s ease 0.55s;
+  }
+  .cta7.is-in-view .cta7__ring {
+    opacity: 1;
+    transform: scale(1);
+    animation: cta7-orbit 34s linear infinite;
+  }
+  @keyframes cta7-orbit { to { transform: rotate(360deg); } }
+
+  .cta7__swatch {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+    border-radius: 50%;
+    border: 2px solid var(--cream);
+    box-shadow: 0 3px 8px rgba(74,47,28,0.25);
+    animation: cta7-counter 34s linear infinite;
+  }
+  @keyframes cta7-counter { to { transform: rotate(-360deg); } }
+
+  .cta7__swatch--1 { background: repeating-linear-gradient(45deg, #a34e2e 0 4px, #b0603e 4px 8px); }
+  .cta7__swatch--2 { background: repeating-linear-gradient(90deg, #5c6b3f 0 4px, #71824f 4px 8px); }
+  .cta7__swatch--3 { background: radial-gradient(circle, #c99a3e 30%, #a97c2e 31% 55%, transparent 56%), #e3c880; }
+  .cta7__swatch--4 { background: repeating-linear-gradient(-45deg, #2f5d57 0 4px, #3d746c 4px 8px); }
+  .cta7__swatch--5 { background: repeating-radial-gradient(circle, #7a3b2b 0 3px, #93513f 3px 7px); }
+  .cta7__swatch--6 { background: repeating-linear-gradient(0deg, #d9c6a3 0 4px, #c9b18a 4px 8px); }
+
+  /* fixed center disc — stays put while the ring orbits around it */
+  .cta7__center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 62%;
+    height: 62%;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1.5px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    opacity: 0;
+    transition: opacity 0.6s ease 0.9s;
+  }
+  .cta7.is-in-view .cta7__center { opacity: 1; }
+
+  .cta7__center-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .cta7__center-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+  }
+
+  .cta7__call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--cream);
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .cta7__call:hover { background: var(--gold); transform: scale(1.08); }
+  .cta7__call:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .cta7__call svg { width: 15px; height: 15px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta7__corner, .cta7__ring, .cta7__center { transition: none; }
+    .cta7.is-in-view .cta7__corner { opacity: 0.85; transform: scale(1) rotate(0); }
+    .cta7.is-in-view .cta7__ring { animation: none; opacity: 1; transform: scale(1); }
+    .cta7__swatch { animation: none; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 720px) {
+    .cta7__row { grid-template-columns: 1fr; gap: 1.5rem; }
+    .cta7__text, .cta7__text--right { text-align: center; }
+    .cta7__row { display: flex; flex-direction: column-reverse; align-items: center; }
+    .cta7__corner { width: 70px; height: 70px; opacity: 0.5 !important; }
+  }
+</style>
+</head>
+<body style="margin:0;">
+
+<section class="cta7" id="ctaHeritage">
+
+  <div class="cta7__corner cta7__corner--tl">
+    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4">
+      <path d="M4 4 C 30 4, 30 30, 4 30" />
+      <path d="M4 14 C 20 14, 20 26, 8 26" />
+      <circle cx="4" cy="4" r="3" fill="currentColor" stroke="none"/>
+      <path d="M40 4 C 40 20, 22 20, 22 38 C 22 52, 38 52, 38 66" />
+      <path d="M4 40 C 20 40, 20 22, 38 22" opacity="0.6"/>
+      <circle cx="38" cy="66" r="2.4" fill="currentColor" stroke="none"/>
+      <path d="M4 46 C 4 58, 14 58, 14 70" opacity="0.6"/>
+    </svg>
+  </div>
+  <div class="cta7__corner cta7__corner--tr">
+    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4">
+      <path d="M4 4 C 30 4, 30 30, 4 30" />
+      <path d="M4 14 C 20 14, 20 26, 8 26" />
+      <circle cx="4" cy="4" r="3" fill="currentColor" stroke="none"/>
+      <path d="M40 4 C 40 20, 22 20, 22 38 C 22 52, 38 52, 38 66" />
+      <path d="M4 40 C 20 40, 20 22, 38 22" opacity="0.6"/>
+      <circle cx="38" cy="66" r="2.4" fill="currentColor" stroke="none"/>
+      <path d="M4 46 C 4 58, 14 58, 14 70" opacity="0.6"/>
+    </svg>
+  </div>
+  <div class="cta7__corner cta7__corner--bl">
+    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4">
+      <path d="M4 4 C 30 4, 30 30, 4 30" />
+      <path d="M4 14 C 20 14, 20 26, 8 26" />
+      <circle cx="4" cy="4" r="3" fill="currentColor" stroke="none"/>
+      <path d="M40 4 C 40 20, 22 20, 22 38 C 22 52, 38 52, 38 66" />
+      <path d="M4 40 C 20 40, 20 22, 38 22" opacity="0.6"/>
+      <circle cx="38" cy="66" r="2.4" fill="currentColor" stroke="none"/>
+      <path d="M4 46 C 4 58, 14 58, 14 70" opacity="0.6"/>
+    </svg>
+  </div>
+  <div class="cta7__corner cta7__corner--br">
+    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4">
+      <path d="M4 4 C 30 4, 30 30, 4 30" />
+      <path d="M4 14 C 20 14, 20 26, 8 26" />
+      <circle cx="4" cy="4" r="3" fill="currentColor" stroke="none"/>
+      <path d="M40 4 C 40 20, 22 20, 22 38 C 22 52, 38 52, 38 66" />
+      <path d="M4 40 C 20 40, 20 22, 38 22" opacity="0.6"/>
+      <circle cx="38" cy="66" r="2.4" fill="currentColor" stroke="none"/>
+      <path d="M4 46 C 4 58, 14 58, 14 70" opacity="0.6"/>
+    </svg>
+  </div>
+
+  <div class="cta7__inner">
+    <h2 class="cta7__title">Heritage Weaves</h2>
+
+    <div class="cta7__row">
+      <p class="cta7__text">Each rug begins on a hand-built loom, the same way our weavers' grandparents worked. Wool is dyed in small batches, knotted by hand, one row at a time.</p>
+
+      <div class="cta7__medallion">
+        <div class="cta7__ring">
+          <div class="cta7__swatch cta7__swatch--1" style="transform: rotate(0deg) translate(85px) rotate(0deg);"></div>
+          <div class="cta7__swatch cta7__swatch--2" style="transform: rotate(60deg) translate(85px) rotate(-60deg);"></div>
+          <div class="cta7__swatch cta7__swatch--3" style="transform: rotate(120deg) translate(85px) rotate(-120deg);"></div>
+          <div class="cta7__swatch cta7__swatch--4" style="transform: rotate(180deg) translate(85px) rotate(-180deg);"></div>
+          <div class="cta7__swatch cta7__swatch--5" style="transform: rotate(240deg) translate(85px) rotate(-240deg);"></div>
+          <div class="cta7__swatch cta7__swatch--6" style="transform: rotate(300deg) translate(85px) rotate(-300deg);"></div>
+        </div>
+        <div class="cta7__center">
+          <span class="cta7__center-label">Since 1988</span>
+          <span class="cta7__center-mark">Studio&nbsp;Loom</span>
+          <a href="tel:+919876543210" class="cta7__call" aria-label="Call the studio at +91 98765 43210">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <p class="cta7__text cta7__text--right">Six shades, six textures — a small taste of what's on the loom right now. Call the studio and we'll bring the full range to you.</p>
+    </div>
+  </div>
+
+</section>
+
+<script>
+(function () {
+  var section = document.getElementById('ctaHeritage');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          section.classList.add('is-in-view');
+          io.unobserve(section);
+        }
+      });
+    }, { threshold: 0.2 });
+    io.observe(section);
+  } else {
+    section.classList.add('is-in-view');
+  }
+})();
+</script>
+
+</body>
+</html>
